@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landinggear</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://jsdelivr.net" />
+  <style>
+    body {
+      background-color: #2c1428;
+      color: #ffffff;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .progress {
+      font-size: 0.9rem;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+    .battle-container {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 8px;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+    .choice-btn {
+      flex: 1;
+      min-height: 140px;
+      padding: 18px 12px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: #ffffff;
+      color: #111111;
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+    .choice-btn:hover {
+      background-color: #f2eaf0;
+      transform: translateY(-2px);
+    }
+    .mid-btns {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 76px;
+      flex-shrink: 0;
+    }
+    .sub-btn {
+      padding: 10px 4px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: #ffffff;
+      color: #111111;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+    .sub-btn:hover {
+      background-color: #f2eaf0;
+    }
+    table {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto 40px;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      color: #111111;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #e5dce3;
+      text-align: center;
+      color: #111111;
+    }
+    th {
+      background-color: #f5eef3;
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .footer {
+      font-size: 1.1rem;
+      color: #ffffff;
+      letter-spacing: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Landinggear</h1>
+  <div class="progress" id="progress">진행률: 0%</div>
+
+  <div id="battle-area">
+    <div class="battle-container">
+      <button class="choice-btn" id="left-btn" onclick="choose(-1)"></button>
+      <div class="mid-btns">
+        <button class="sub-btn" onclick="choose(0)">둘 다 좋음</button>
+        <button class="sub-btn" onclick="choose(0)">모르겠음</button>
+      </div>
+      <button class="choice-btn" id="right-btn" onclick="choose(1)"></button>
+    </div>
+  </div>
+
+  <div id="result-area" style="display: none;">
+    <table id="result-table">
+      <thead>
+        <tr>
+          <th style="width: 80px;">순위</th>
+          <th>곡명</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    ✈️ ✈️ ✈️
+  </div>
+
+  <script>
+    const items = [
+      "레몬",
+      "아포지",
+      "유도로",
+      "헤일메리",
+      "그리움 없이 그리움을 말하다",
+      "계기비행",
+      "44",
+      "버지니아 울프"
+    ];
+
+    let list = [], parent = [], equal = [];
+    let cmp1, cmp2, head1, head2, rec = [], nrec = 0;
+    let totalSize = 0, finishSize = 0, finishFlag = 0;
+
+    function init() {
+      let n = 0, mid;
+      list[n] = items.map((_, i) => i);
+      parent[n] = -1;
+      n++;
+
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].length >= 2) {
+          mid = Math.ceil(list[i].length / 2);
+          list[n] = list[i].slice(0, mid);
+          totalSize += list[n].length;
+          parent[n] = i;
+          n++;
+
+          list[n] = list[i].slice(mid);
+          totalSize += list[n].length;
+          parent[n] = i;
+          n++;
+        }
+      }
+      for (let i = 0; i < items.length; i++) equal[i] = -1;
+
+      cmp1 = list.length - 2;
+      cmp2 = list.length - 1;
+      head1 = 0;
+      head2 = 0;
+      showBattle();
+    }
+
+    function choose(flag) {
+      if (finishFlag) return;
+
+      if (flag < 0) {
+        rec[nrec++] = list[cmp1][head1++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp1][head1++];
+          finishSize++;
+        }
+      } else if (flag > 0) {
+        rec[nrec++] = list[cmp2][head2++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp2][head2++];
+          finishSize++;
+        }
+      } else {
+        rec[nrec++] = list[cmp1][head1++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp1][head1++];
+          finishSize++;
+        }
+        equal[rec[nrec - 1]] = list[cmp2][head2];
+        rec[nrec++] = list[cmp2][head2++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp2][head2++];
+          finishSize++;
+        }
+      }
+
+      if (head1 < list[cmp1].length && head2 === list[cmp2].length) {
+        while (head1 < list[cmp1].length) {
+          rec[nrec++] = list[cmp1][head1++];
+          finishSize++;
+        }
+      } else if (head1 === list[cmp1].length && head2 < list[cmp2].length) {
+        while (head2 < list[cmp2].length) {
+          rec[nrec++] = list[cmp2][head2++];
+          finishSize++;
+        }
+      }
+
+      if (head1 === list[cmp1].length && head2 === list[cmp2].length) {
+        for (let i = 0; i < list[cmp1].length + list[cmp2].length; i++) {
+          list[parent[cmp1]][i] = rec[i];
+        }
+        list.pop();
+        list.pop();
+        cmp1 -= 2;
+        cmp2 -= 2;
+        head1 = 0;
+        head2 = 0;
+        rec = [];
+        nrec = 0;
+      }
+
+      if (cmp1 < 0) {
+        document.getElementById("progress").innerText = "진행률: 100% (완료)";
+        finishFlag = 1;
+        showResult();
+      } else {
+        showBattle();
+      }
+    }
+
+    function showBattle() {
+      const pct = Math.floor((finishSize * 100) / totalSize);
+      document.getElementById("progress").innerText = `진행률: ${pct}%`;
+      document.getElementById("left-btn").innerText = items[list[cmp1][head1]];
+      document.getElementById("right-btn").innerText = items[list[cmp2][head2]];
+    }
+
+    function showResult() {
+      document.getElementById("battle-area").style.display = "none";
+      document.getElementById("result-area").style.display = "block";
+      const tbody = document.querySelector("#result-table tbody");
+      let rank = 1, sameRank = 1;
+
+      for (let i = 0; i < items.length; i++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${rank}위</td><td>${items[list[0][i]]}</td>`;
+        tbody.appendChild(tr);
+
+        if (i < items.length - 1) {
+          if (equal[list[0][i]] === list[0][i + 1]) {
+            sameRank++;
+          } else {
+            rank += sameRank;
+            sameRank = 1;
+          }
+        }
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
