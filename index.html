@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
     body {
-      background: linear-gradient(135deg, #6b3fa0 0%, #5a2d82 50%, #48216c 100%);
+      background: linear-gradient(135deg, #431e6e 0%, #311254 50%, #200a3b 100%);
       color: #ffffff;
       display: flex;
       justify-content: center;
@@ -18,10 +18,10 @@
     }
     .container { width: 100%; max-width: 680px; }
     h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.5px; }
-    .subtitle { font-size: 0.85rem; color: #e2d4f0; margin-bottom: 18px; }
+    .subtitle { font-size: 0.85rem; color: #d8c2ee; margin-bottom: 18px; }
     .progress-wrap { max-width: 520px; margin: 0 auto 24px; }
-    .progress-text { font-size: 0.8rem; color: #f0e6fa; margin-bottom: 6px; }
-    .progress-bar-bg { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.22); border-radius: 999px; overflow: hidden; }
+    .progress-text { font-size: 0.8rem; color: #ede0fa; margin-bottom: 6px; }
+    .progress-bar-bg { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
     .progress-bar-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 999px; transition: width 0.25s ease; }
 
     .battle-area {
@@ -47,7 +47,7 @@
       justify-content: center;
       line-height: 1.4;
       word-break: keep-all;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
     .song-card:hover { background-color: #d2eff9; transform: translateY(-2px); }
@@ -63,8 +63,8 @@
     }
     .mid-btn {
       flex: 1;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 8px;
       color: #ffffff;
       font-size: 0.78rem;
@@ -73,7 +73,7 @@
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .mid-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .mid-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
     .control-row {
       display: flex;
@@ -82,26 +82,26 @@
       margin-bottom: 18px;
     }
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 8px;
-      color: #e9dcf5;
+      color: #e4d4f5;
       font-size: 0.78rem;
       padding: 8px 14px;
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .ctrl-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
-    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctrl-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .result-area { display: none; max-width: 480px; margin: 0 auto 20px; text-align: left; }
-    table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.12); border-radius: 12px; overflow: hidden; font-size: 0.95rem; }
+    table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.1); border-radius: 12px; overflow: hidden; font-size: 0.95rem; }
     th, td { padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
     tr:last-child th, tr:last-child td { border-bottom: none; }
     th { width: 65px; text-align: center; color: #bfe6f3; font-weight: 700; }
     td { color: #ffffff; font-weight: 500; }
 
-    .footer-info { font-size: 0.75rem; color: #cbb6e0; }
+    .footer-info { font-size: 0.75rem; color: #b99fd4; }
 
     @media (max-width: 480px) {
       .battle-area { gap: 8px; }
