@@ -1,286 +1,221 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Landinggear</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://jsdelivr.net" />
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
     body {
-      background-color: #2c1428;
+      background: linear-gradient(135deg, #6b3fa0 0%, #5a2d82 50%, #48216c 100%);
       color: #ffffff;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 40px 16px;
-    }
-    h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-    .progress {
-      font-size: 0.9rem;
-      color: #ffffff;
-      margin-bottom: 30px;
-    }
-    .battle-container {
       display: flex;
       justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    .container { width: 100%; max-width: 680px; }
+    h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .subtitle { font-size: 0.85rem; color: #e2d4f0; margin-bottom: 18px; }
+    .progress-wrap { max-width: 520px; margin: 0 auto 24px; }
+    .progress-text { font-size: 0.8rem; color: #f0e6fa; margin-bottom: 6px; }
+    .progress-bar-bg { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.22); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: #ffffff; border-radius: 999px; transition: width 0.25s ease; }
+
+    /* 사진과 동일한 3열 가로 배치 (좌측 카드 - 가운데 버튼 2개 - 우측 카드) */
+    .battle-area {
+      display: flex;
       align-items: stretch;
-      gap: 8px;
-      max-width: 640px;
-      margin: 0 auto 40px;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .choice-btn {
+    .song-card {
       flex: 1;
-      min-height: 140px;
-      padding: 18px 12px;
-      font-family: inherit;
-      font-size: 1.1rem;
-      font-weight: 600;
-      background-color: #ffffff;
-      color: #111111;
-      border: 2px solid #ffffff;
+      min-height: 92px;
+      background-color: #bfe6f3;
+      border: none;
       border-radius: 12px;
+      color: #1e293b;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 14px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.4;
       word-break: keep-all;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
-    .choice-btn:hover {
-      background-color: #f2eaf0;
-      transform: translateY(-2px);
-    }
-    .mid-btns {
+    .song-card:hover { background-color: #d2eff9; transform: translateY(-2px); }
+    .song-card:active { transform: scale(0.98); }
+
+    .mid-col {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
-      width: 76px;
+      gap: 8px;
+      width: 96px;
       flex-shrink: 0;
     }
-    .sub-btn {
-      padding: 10px 4px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background-color: #ffffff;
-      color: #111111;
-      border: none;
+    .mid-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      word-break: keep-all;
-    }
-    .sub-btn:hover {
-      background-color: #f2eaf0;
-    }
-    table {
-      width: 100%;
-      max-width: 450px;
-      margin: 0 auto 40px;
-      border-collapse: collapse;
-      background-color: #ffffff;
-      color: #111111;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    th, td {
-      padding: 14px;
-      border-bottom: 1px solid #e5dce3;
-      text-align: center;
-      color: #111111;
-    }
-    th {
-      background-color: #f5eef3;
-      font-weight: 700;
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
-    .footer {
-      font-size: 1.1rem;
       color: #ffffff;
-      letter-spacing: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .mid-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* 하단 되돌리기 / 다시하기 버튼 */
+    .control-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      color: #e9dcf5;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* 결과 테이블 */
+    .result-area { display: none; max-width: 480px; margin: 0 auto 20px; text-align: left; }
+    table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.12); border-radius: 12px; overflow: hidden; font-size: 0.95rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    th { width: 65px; text-align: center; color: #bfe6f3; font-weight: 700; }
+    td { color: #ffffff; font-weight: 500; }
+
+    .footer-info { font-size: 0.75rem; color: #cbb6e0; }
+
+    @media (max-width: 480px) {
+      .battle-area { gap: 8px; }
+      .song-card { min-height: 88px; font-size: 0.92rem; padding: 12px 8px; }
+      .mid-col { width: 82px; }
+      .mid-btn { font-size: 0.72rem; }
     }
   </style>
 </head>
 <body>
-
-  <h1>Landinggear</h1>
-  <div class="progress" id="progress">진행률: 0%</div>
-
-  <div id="battle-area">
-    <div class="battle-container">
-      <button class="choice-btn" id="left-btn" onclick="choose(-1)"></button>
-      <div class="mid-btns">
-        <button class="sub-btn" onclick="choose(0)">둘 다 좋음</button>
-        <button class="sub-btn" onclick="choose(0)">모르겠음</button>
-      </div>
-      <button class="choice-btn" id="right-btn" onclick="choose(1)"></button>
+  <div class="container">
+    <h1>Landinggear</h1>
+    <p class="subtitle">더 선호하는 항목을 선택해 주세요</p>
+    <div class="progress-wrap">
+      <div class="progress-text" id="progressText">진행률: 0%</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
     </div>
-  </div>
 
-  <div id="result-area" style="display: none;">
-    <table id="result-table">
-      <thead>
-        <tr>
-          <th style="width: 80px;">순위</th>
-          <th>곡명</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
+    <div class="battle-area" id="battleArea">
+      <button class="song-card" id="leftBtn" onclick="choose('left')">-</button>
+      <div class="mid-col">
+        <button class="mid-btn" onclick="choose('tie')">둘 다 좋다</button>
+        <button class="mid-btn" onclick="choose('unknown')">모르겠다</button>
+      </div>
+      <button class="song-card" id="rightBtn" onclick="choose('right')">-</button>
+    </div>
 
-  <div class="footer">
-    ✈️ ✈️ ✈️
+    <div class="result-area" id="resultArea">
+      <table>
+        <thead><tr><th>순위</th><td>곡 제목</td></tr></thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+
+    <div class="control-row">
+      <button class="ctrl-btn" id="undoBtn" onclick="undo()" disabled>← 이전 선택 되돌리기</button>
+      <button class="ctrl-btn" onclick="initSort()">↻ 처음부터 다시하기</button>
+    </div>
+
+    <div class="footer-info" id="footerInfo">총 8개 항목 · 1:1 토너먼트 소트</div>
   </div>
 
   <script>
-    const items = [
-      "레몬",
-      "아포지",
-      "유도로",
-      "헤일메리",
-      "그리움 없이 그리움을 말하다",
-      "계기비행",
-      "44",
-      "버지니아 울프"
-    ];
+    const songs = ["레몬", "아포지", "유도로", "헤일메리", "그리움 없이 그리움을 말하다", "계기비행", "44", "버지니아 울프"];
+    let state = {}, historyStack = [];
+    const clone = (s) => JSON.parse(JSON.stringify(s));
 
-    let list = [], parent = [], equal = [];
-    let cmp1, cmp2, head1, head2, rec = [], nrec = 0;
-    let totalSize = 0, finishSize = 0, finishFlag = 0;
-
-    function init() {
-      let n = 0, mid;
-      list[n] = items.map((_, i) => i);
-      parent[n] = -1;
-      n++;
-
+    function initSort() {
+      const shuffled = [...songs].sort(() => Math.random() - 0.5);
+      const list = [shuffled.map((_, i) => i)], parent = [-1], equal = new Array(shuffled.length).fill(-1);
+      let totalSize = 0, n = 1;
       for (let i = 0; i < list.length; i++) {
         if (list[i].length >= 2) {
-          mid = Math.ceil(list[i].length / 2);
-          list[n] = list[i].slice(0, mid);
-          totalSize += list[n].length;
-          parent[n] = i;
-          n++;
-
-          list[n] = list[i].slice(mid);
-          totalSize += list[n].length;
-          parent[n] = i;
-          n++;
+          const mid = Math.ceil(list[i].length / 2);
+          list[n] = list[i].slice(0, mid); totalSize += list[n].length; parent[n++] = i;
+          list[n] = list[i].slice(mid); totalSize += list[n].length; parent[n++] = i;
         }
       }
-      for (let i = 0; i < items.length; i++) equal[i] = -1;
-
-      cmp1 = list.length - 2;
-      cmp2 = list.length - 1;
-      head1 = 0;
-      head2 = 0;
-      showBattle();
+      state = { currentSongs: shuffled, list, parent, equal, rec: [], cmp1: list.length - 2, cmp2: list.length - 1, head1: 0, head2: 0, nrec: 0, totalSize, finishSize: 0, finished: false };
+      historyStack = [];
+      render();
     }
 
-    function choose(flag) {
-      if (finishFlag) return;
+    function choose(type) {
+      if (state.finished) return;
+      historyStack.push(clone(state));
+      const pushLeft = () => { state.rec[state.nrec++] = state.list[state.cmp1][state.head1++]; state.finishSize++; while (state.equal[state.rec[state.nrec - 1]] !== -1) { state.rec[state.nrec++] = state.list[state.cmp1][state.head1++]; state.finishSize++; } };
+      const pushRight = () => { state.rec[state.nrec++] = state.list[state.cmp2][state.head2++]; state.finishSize++; while (state.equal[state.rec[state.nrec - 1]] !== -1) { state.rec[state.nrec++] = state.list[state.cmp2][state.head2++]; state.finishSize++; } };
 
-      if (flag < 0) {
-        rec[nrec++] = list[cmp1][head1++];
-        finishSize++;
-        while (equal[rec[nrec - 1]] !== -1) {
-          rec[nrec++] = list[cmp1][head1++];
-          finishSize++;
-        }
-      } else if (flag > 0) {
-        rec[nrec++] = list[cmp2][head2++];
-        finishSize++;
-        while (equal[rec[nrec - 1]] !== -1) {
-          rec[nrec++] = list[cmp2][head2++];
-          finishSize++;
-        }
+      if (type === "left" || type === "unknown") pushLeft();
+      else if (type === "right") pushRight();
+      else if (type === "tie") { pushLeft(); state.equal[state.rec[state.nrec - 1]] = state.list[state.cmp2][state.head2]; pushRight(); }
+
+      if (state.head1 < state.list[state.cmp1].length && state.head2 === state.list[state.cmp2].length) while (state.head1 < state.list[state.cmp1].length) pushLeft();
+      else if (state.head1 === state.list[state.cmp1].length && state.head2 < state.list[state.cmp2].length) while (state.head2 < state.list[state.cmp2].length) pushRight();
+
+      if (state.head1 === state.list[state.cmp1].length && state.head2 === state.list[state.cmp2].length) {
+        for (let i = 0; i < state.list[state.cmp1].length + state.list[state.cmp2].length; i++) state.list[state.parent[state.cmp1]][i] = state.rec[i];
+        state.list.pop(); state.list.pop(); state.cmp1 -= 2; state.cmp2 -= 2; state.head1 = 0; state.head2 = 0; state.nrec = 0; state.rec = [];
+      }
+      if (state.cmp1 < 0) state.finished = true;
+      render();
+    }
+
+    function undo() { if (historyStack.length) { state = historyStack.pop(); render(); } }
+
+    function render() {
+      document.getElementById("undoBtn").disabled = historyStack.length === 0;
+      const percent = state.finished || state.totalSize === 0 ? 100 : Math.floor((state.finishSize * 100) / state.totalSize);
+      document.getElementById("progressText").innerText = `진행률: ${percent}%`;
+      document.getElementById("progressFill").style.width = `${percent}%`;
+
+      if (!state.finished) {
+        document.getElementById("battleArea").style.display = "flex";
+        document.getElementById("resultArea").style.display = "none";
+        document.getElementById("leftBtn").innerText = state.currentSongs[state.list[state.cmp1][state.head1]];
+        document.getElementById("rightBtn").innerText = state.currentSongs[state.list[state.cmp2][state.head2]];
       } else {
-        rec[nrec++] = list[cmp1][head1++];
-        finishSize++;
-        while (equal[rec[nrec - 1]] !== -1) {
-          rec[nrec++] = list[cmp1][head1++];
-          finishSize++;
-        }
-        equal[rec[nrec - 1]] = list[cmp2][head2];
-        rec[nrec++] = list[cmp2][head2++];
-        finishSize++;
-        while (equal[rec[nrec - 1]] !== -1) {
-          rec[nrec++] = list[cmp2][head2++];
-          finishSize++;
-        }
-      }
-
-      if (head1 < list[cmp1].length && head2 === list[cmp2].length) {
-        while (head1 < list[cmp1].length) {
-          rec[nrec++] = list[cmp1][head1++];
-          finishSize++;
-        }
-      } else if (head1 === list[cmp1].length && head2 < list[cmp2].length) {
-        while (head2 < list[cmp2].length) {
-          rec[nrec++] = list[cmp2][head2++];
-          finishSize++;
-        }
-      }
-
-      if (head1 === list[cmp1].length && head2 === list[cmp2].length) {
-        for (let i = 0; i < list[cmp1].length + list[cmp2].length; i++) {
-          list[parent[cmp1]][i] = rec[i];
-        }
-        list.pop();
-        list.pop();
-        cmp1 -= 2;
-        cmp2 -= 2;
-        head1 = 0;
-        head2 = 0;
-        rec = [];
-        nrec = 0;
-      }
-
-      if (cmp1 < 0) {
-        document.getElementById("progress").innerText = "진행률: 100% (완료)";
-        finishFlag = 1;
-        showResult();
-      } else {
-        showBattle();
-      }
-    }
-
-    function showBattle() {
-      const pct = Math.floor((finishSize * 100) / totalSize);
-      document.getElementById("progress").innerText = `진행률: ${pct}%`;
-      document.getElementById("left-btn").innerText = items[list[cmp1][head1]];
-      document.getElementById("right-btn").innerText = items[list[cmp2][head2]];
-    }
-
-    function showResult() {
-      document.getElementById("battle-area").style.display = "none";
-      document.getElementById("result-area").style.display = "block";
-      const tbody = document.querySelector("#result-table tbody");
-      let rank = 1, sameRank = 1;
-
-      for (let i = 0; i < items.length; i++) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${rank}위</td><td>${items[list[0][i]]}</td>`;
-        tbody.appendChild(tr);
-
-        if (i < items.length - 1) {
-          if (equal[list[0][i]] === list[0][i + 1]) {
-            sameRank++;
-          } else {
-            rank += sameRank;
-            sameRank = 1;
-          }
+        document.getElementById("battleArea").style.display = "none";
+        document.getElementById("resultArea").style.display = "block";
+        const tbody = document.getElementById("resultBody");
+        tbody.innerHTML = "";
+        let rank = 1, same = 1;
+        for (let i = 0; i < state.list[0].length; i++) {
+          const idx = state.list[0][i];
+          tbody.innerHTML += `<tr><th>${rank}위</th><td>${state.currentSongs[idx]}</td></tr>`;
+          if (i < state.list[0].length - 1) { if (state.equal[idx] === state.list[0][i + 1]) same++; else { rank += same; same = 1; } }
         }
       }
     }
-
-    init();
+    initSort();
   </script>
 </body>
 </html>
